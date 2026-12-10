@@ -22,11 +22,20 @@ public class Methode {
         return nom;
     }
 
-    public boolean isType() {
-        return type;
+    public boolean parametresvide() {
+        if (parametres.isEmpty()) return true;
+        else return false;
     }
+
+    public List<Classe> getParametres() {
+        return this.parametres;
+    }
+
 
     public boolean isConstructeur() {
         return constructeur;
     }
+
+
 }
+

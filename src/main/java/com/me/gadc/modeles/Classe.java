@@ -2,6 +2,7 @@ package com.me.gadc.modeles;
 
 import com.me.gadc.observateurs.Observateur;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
@@ -55,5 +56,29 @@ public class Classe implements Sujet {
         for (Observateur obs : this.obs) {
             obs.actualiser(this);
         }
+    }
+
+    public List<String> getStringMethodes() {
+        List<String> methodes = new ArrayList<>();
+        String s = "";
+        for (Methode m : this.methodes) {
+            s += m.getNom();
+            if (m.parametresvide()) {
+                s += "():";
+            } else {
+                s += "(";
+                for (Classe c : m.getParametres()) {
+                    s += c.getNom() + ": " + "to be continued , ";
+                }
+                s += ")";
+            }
+            methodes.add(s);
+            s = "";
+        }
+
+        return methodes;
+
+
+
     }
 }
