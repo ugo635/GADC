@@ -13,6 +13,8 @@ public class HelloApplication extends Application {
     public void start(Stage stage) throws IOException {
         BorderPane root = new BorderPane();
 
+
+
         Scene scene = new Scene(root, 1000, 600);
         stage.setTitle("Hello!");
         stage.setScene(scene);
