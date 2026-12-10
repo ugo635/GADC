@@ -1,15 +1,18 @@
-package com.me.gadc;
+package com.me.gadc.modeles;
+
+import com.me.gadc.observateurs.Observateur;
 
 import java.util.List;
 import java.util.Map;
 
-public class Classe {
+public class Classe implements Sujet {
     private String nom;
     private String fichiersource;
     private boolean visible;
     private Map<String, Relation> attributs;
     private List<Methode> methodes;
     private List<Relation> relations;
+    private List<Observateur> obs;
 
     public Classe(String nom, String fichiersource, boolean visible, Map<String, Relation> attributs, List<Methode> methodes, List<Relation> relations) {
         this.nom = nom;
@@ -37,4 +40,20 @@ public class Classe {
         return visible;
     }
 
+    @Override
+    public void enregistrer(Observateur obs) {
+        this.obs.add(obs);
+    }
+
+    @Override
+    public void supprimer(Observateur obs) {
+        this.obs.remove(obs);
+    }
+
+    @Override
+    public void notifier() {
+        for (Observateur obs : this.obs) {
+            obs.actualiser(this);
+        }
+    }
 }

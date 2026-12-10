@@ -1,4 +1,4 @@
-package com.me.gadc;
+package com.me.gadc.modeles;
 
 import java.util.List;
 
