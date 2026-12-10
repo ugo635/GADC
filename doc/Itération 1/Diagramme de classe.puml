@@ -1,0 +1,65 @@
+@startuml
+
+
+enum Modifier {
+  PUBLIC
+  PRIVATE
+  PROTECTED
+  STATIC
+  FINAL
+  ABSTRACT
+  DEFAULT
+  SYNCHRONIZED
+  VOLATILE
+  SEALED
+  NON_SEALED
+}
+
+class Classe {
+  - nom : String
+  - fichierSource : String
+  - Visible : boolean
+
+  ..Getter..
+  + getnom() : String
+  + GetFichierSource() : String
+  + GetVisible() : boolean
+}
+
+class Relation {
+  - type : String
+
+  ..Getter..
+  + getType() : String
+}
+
+class Objet {
+  - type : String
+  - nom : String
+  - Visible : boolean
+
+  ..Getter..
+  + getType() : string
+  + getnom() : String
+  + getVisible() : boolean
+}
+
+class Methode {
+  - nom : String
+  - Visible : boolean
+  - Constructeur : boolean
+
+  ..Getter..
+    + getnom() : String
+    + getVisible() : boolean
+    + getConstructeur() : boolean
+}
+
+Classe "1" --> "0..*" Modifier
+Relation "0..*" --> "2" Classe
+Classe "1" --> "0..*" Objet : - attribut
+Classe "1" --> "0..*" Methode
+Methode "1" --> "0..*" Objet : - paramètre
+Methode "1" --> "0..1" Objet : - retour
+
+@enduml
