@@ -18,7 +18,8 @@ enum Modifier {
 class Classe {
   - nom : String
   - fichierSource : String
-  - Visible : boolean
+  - visible : boolean
+  - attributs : HashMap<String,Classe>
 
   ..Getter..
   + getnom() : String
@@ -33,16 +34,6 @@ class Relation {
   + getType() : String
 }
 
-class Objet {
-  - type : String
-  - nom : String
-  - Visible : boolean
-
-  ..Getter..
-  + getType() : string
-  + getnom() : String
-  + getVisible() : boolean
-}
 
 class Methode {
   - nom : String
@@ -56,10 +47,11 @@ class Methode {
 }
 
 Classe "1" --> "0..*" Modifier
-Relation "0..*" --> "2" Classe
-Classe "1" --> "0..*" Objet : - attribut
-Classe "1" --> "0..*" Methode
-Methode "1" --> "0..*" Objet : - paramètre
-Methode "1" --> "0..1" Objet : - retour
+Relation "0..*" --> "1" Classe : viseur
+Relation "0..*" --> "1" Classe : vise
+Classe "1" --> "0..*" Methode : listeMethodes
+Methode "1" --> "0..*" Classe : - parametres
+Methode "1" --> "0..1" Classe : - retour
+Methode "1" --> "0..*" Modifier
 
 @enduml
