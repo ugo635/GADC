@@ -1,0 +1,44 @@
+@startuml
+
+participant main
+participant "personne : Classe" as personne
+participant "typeString : Classe" as typeString
+participant "setNom : Methode" as setNom
+participant "adresse : Classe" as adresse
+participant "relation : Relation" as relation
+
+Utilisateur -> main : lancer()
+activate main
+
+create personne
+main -> personne : Classe("Personne", "Personne.java")
+activate personne
+
+create typeString
+personne -> typeString : Classe("String")
+
+personne -> personne : ajouterAttribut("nom", typeString)
+
+create setNom
+personne -> setNom : Methode("setNom")
+activate setNom
+
+setNom -> setNom : ajouterParametre(typeString)
+
+setNom --> personne
+deactivate setNom
+
+personne -> personne : ajouterMethode(setNom)
+
+personne --> main
+deactivate personne
+
+create adresse
+main -> adresse : Classe("Adresse", "Adresse.java")
+
+create relation
+main -> relation : Relation("association", personne, adresse)
+
+deactivate main
+
+@enduml
