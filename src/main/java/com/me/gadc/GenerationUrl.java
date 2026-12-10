@@ -2,6 +2,7 @@ package com.me.gadc;
 
 import java.net.MalformedURLException;
 import java.net.URL;
+import java.net.URLClassLoader;
 import java.nio.file.Path;
 import java.util.List;
 
@@ -14,7 +15,7 @@ public class GenerationUrl {
         }
         //pour chaque fichier dans la liste des fichier choisi
         for (Path fichier : fichiersSource) {
-            if (fichiersSource==null){
+            if (fichier==null){
                 continue;//passe au prochain directement
             }
             try {
@@ -28,6 +29,14 @@ public class GenerationUrl {
             }
         }
         return urls;
+    }
+
+//class<?> permet de lire nimporte quel type
+    //urlClassLoader charge des classe depuis leurs url
+    public static Class<?> chargerClasse(Path fichierClass, URLClassLoader loaderUrl) throws Exception {
+        String nomFichier=fichierClass.getFileName().toString();
+        String nomClasse=nomFichier.substring(0, nomFichier.length() -".class".length());
+        return Class.forName(nomClasse, false, loaderUrl);
     }
 
     public static List<URL> extraireClass(List<Path> fichiersSource) {
