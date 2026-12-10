@@ -5,7 +5,7 @@ import java.util.Map;
 
 public class Classe {
     private String nom;
-    private String fichiersource;
+    private String fichieSsource;
     private boolean visible;
     private Map<String, Relation> attributs;
     private List<Methode> methodes;

@@ -1,6 +1,5 @@
 @startuml
 
-
 enum Modifier {
   PUBLIC
   PRIVATE
@@ -19,39 +18,27 @@ class Classe {
   - nom : String
   - fichierSource : String
   - visible : boolean
-  - attributs : HashMap<String,Classe>
-
-  ..Getter..
-  + getnom() : String
-  + GetFichierSource() : String
-  + GetVisible() : boolean
 }
 
 class Relation {
   - type : String
-
-  ..Getter..
-  + getType() : String
 }
-
 
 class Methode {
   - nom : String
-  - Visible : boolean
-  - Constructeur : boolean
-
-  ..Getter..
-    + getnom() : String
-    + getVisible() : boolean
-    + getConstructeur() : boolean
+  - constructeur : boolean
+  - parametres : List<Classe>
+  - retourne : Classe
 }
 
 Classe "1" --> "0..*" Modifier
-Relation "0..*" --> "1" Classe : - viseur
-Relation "0..*" --> "1" Classe : - vise
-Classe "1" --> "0..*" Methode : - listeMethodes
+Relation "0..*" --> "1" Classe : - classeVisant
+Relation "0..*" --> "1" Classe : - classeVisee
+Classe "1" --> "0..*" Methode : - methodes
+Classe "1" --> "0..*" Relation : - relations
+Classe "1" --> "0..*" Relation : - attributs
 Methode "1" --> "0..*" Classe : - parametres
-Methode "1" --> "0..1" Classe : - retour
+Methode "1" --> "0..1" Classe : - retourne
 Methode "1" --> "0..*" Modifier
 
 @enduml
