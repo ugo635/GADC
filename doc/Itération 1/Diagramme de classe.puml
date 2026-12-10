@@ -14,9 +14,18 @@ enum Modifier {
   NON_SEALED
 }
 
-class Import {
-    {static} +Classe : importFichier(String)
+interface StrategieImport {
+    +List<Classe> : import(String)
 }
+
+class importFichiersClass {
+    +List<Classe> : import(String)
+}
+
+class importJar {
+    +List<Classe> : import(String)
+}
+
 
 class Classe {
   - nom : String
@@ -44,5 +53,8 @@ Classe "1" --> "0..*" Relation : - attributs
 Methode "1" --> "0..*" Classe : - parametres
 Methode "1" --> "0..1" Classe : - retourne
 Methode "1" --> "0..*" Modifier
+StrategieImport --|> importFichiersClass
+StrategieImport --|> importJar
+
 
 @enduml
