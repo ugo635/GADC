@@ -47,9 +47,9 @@ class Methode {
 }
 
 Classe "1" --> "0..*" Modifier
-Relation "0..*" --> "1" Classe : viseur
-Relation "0..*" --> "1" Classe : vise
-Classe "1" --> "0..*" Methode : listeMethodes
+Relation "0..*" --> "1" Classe : - viseur
+Relation "0..*" --> "1" Classe : - vise
+Classe "1" --> "0..*" Methode : - listeMethodes
 Methode "1" --> "0..*" Classe : - parametres
 Methode "1" --> "0..1" Classe : - retour
 Methode "1" --> "0..*" Modifier
