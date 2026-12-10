@@ -9,17 +9,18 @@ public class GenerationUrl {
 
     public static List<URL> extraireJar(List<Path> fichiersSource) {
         List<URL> urls = new java.util.ArrayList<>();
+        if(fichiersSource==null){
+            return urls;
+        }
         //pour chaque fichier dans la liste des fichier choisi
         for (Path fichier : fichiersSource) {
+            if (fichiersSource==null){
+                continue;//passe au prochain directement
+            }
             try {
                 //si le fichier est un dossier
-                if (fichier.toFile().isDirectory()) {
+                if (fichier.toFile().isDirectory()||fichier.toString().endsWith(".jar")) {
                     //ajout de l'url du dossier dans la liste des urls
-                    urls.add(fichier.toUri().toURL());
-                }
-                //si le fichier est un jar
-                if (fichier.toString().endsWith(".jar")) {
-                    //ajout de l'url du jar dans la liste des urls
                     urls.add(fichier.toUri().toURL());
                 }
             } catch (MalformedURLException e) {
@@ -31,10 +32,16 @@ public class GenerationUrl {
 
     public static List<URL> extraireClass(List<Path> fichiersSource) {
         List<URL> urls = new java.util.ArrayList<>();
+        if (fichiersSource==null) {
+            return urls;
+        }
         //pour chaque fichier dans la liste des fichier choisi
         for (Path fichier : fichiersSource) {
+            if (fichier==null) {
+                continue;
+            }
             try {
-                extraireDossier(fichier, urls);
+                //extraireDossier(fichier, urls);
                 //si le fichier est un .class
                 if (fichier.toString().endsWith(".class")) {
                     Path racine = fichier.getParent();
@@ -51,12 +58,12 @@ public class GenerationUrl {
         return urls;
     }
 
-    private static void extraireDossier(Path fichier, List<URL> urls) throws MalformedURLException {
-        //si le fichier est un dossier
-        if (fichier.toFile().isDirectory()) {
-            //ajout de l'url du dossier dans la liste des urls
-            urls.add(fichier.toUri().toURL());
-        }
-    }
+//    private static void extraireDossier(Path fichier, List<URL> urls) throws MalformedURLException {
+//        //si le fichier est un dossier
+//        if (fichier.toFile().isDirectory()) {
+//            //ajout de l'url du dossier dans la liste des urls
+//            urls.add(fichier.toUri().toURL());
+//        }
+//    }
 
 }
