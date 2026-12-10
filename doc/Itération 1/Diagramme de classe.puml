@@ -15,15 +15,21 @@ enum Modifier {
 }
 
 interface StrategieImport {
-    +List<Classe> : import(String)
+    +List<Classe> : importation(String)
 }
 
-class importFichiersClass {
-    +List<Classe> : import(String)
+class ImportFichiersClass {
+    +List<Classe> : importation(String)
 }
 
-class importJar {
-    +List<Classe> : import(String)
+class ImportJar {
+    +List<Classe> : importation(String)
+}
+
+class GenerationUrl{
+    +{static} extraireJar(List<Path>) : URL
+    +{static} extraireFichiersClass(List<Path>) : URL
+    - extraireDossier(Path, List<URL>) : void
 }
 
 

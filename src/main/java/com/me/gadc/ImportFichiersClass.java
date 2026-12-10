@@ -1,13 +1,12 @@
 package com.me.gadc;
 
-import java.net.URLClassLoader;
-import java.nio.file.Path;
+import java.io.File;
 import java.util.List;
 
 public class ImportFichiersClass implements StrategieImport {
 
    @Override
-    public  List<Classe> importation(List<Path> FichiersSource){
+    public  List<Classe> importation(List<File> FichiersSource){
 
        //lis l'integralité de la classe
        //
