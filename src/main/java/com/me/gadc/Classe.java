@@ -37,4 +37,32 @@ public class Classe {
         return visible;
     }
 
+    public Map<String, Relation> getAttributs() {
+        return attributs;
+    }
+
+    public List<Methode> getMethodes() {
+        return methodes;
+    }
+
+    public List<Relation> getRelations() {
+        return relations;
+    }
+
+    public void setVisible(boolean visible) {
+        this.visible = visible;
+    }
+
+    public void setAttributs(Map<String, Relation> attributs) {
+        this.attributs = attributs;
+    }
+
+    public void setMethodes(List<Methode> methodes) {
+        this.methodes = methodes;
+    }
+
+    public void setRelations(List<Relation> relations) {
+        this.relations = relations;
+    }
+
 }

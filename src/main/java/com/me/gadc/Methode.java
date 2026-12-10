@@ -4,14 +4,12 @@ import java.util.List;
 
 public class Methode {
     private String nom;
-    private boolean type;
     private boolean constructeur;
     private List<Classe> parametres;
     private Classe retourne;
 
-    public Methode(String nom, boolean type, boolean constructeur, List<Classe> parametres, Classe retourne) {
+    public Methode(String nom, boolean constructeur, List<Classe> parametres, Classe retourne) {
         this.nom = nom;
-        this.type = type;
         this.constructeur = constructeur;
         this.parametres = parametres;
         if (retourne != null) this.retourne = retourne;
@@ -22,11 +20,27 @@ public class Methode {
         return nom;
     }
 
-    public boolean isType() {
-        return type;
-    }
-
     public boolean isConstructeur() {
         return constructeur;
+    }
+
+    public List<Classe> getParametres() {
+        return parametres;
+    }
+
+    public Classe getRetourne() {
+        return retourne;
+    }
+
+    public void setRetourne(Classe retourne) {
+        this.retourne = retourne;
+    }
+
+    public void setConstructeur(boolean constructeur) {
+        this.constructeur = constructeur;
+    }
+
+    public void setParametres(List<Classe> parametres) {
+        this.parametres = parametres;
     }
 }

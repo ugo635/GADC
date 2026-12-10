@@ -11,7 +11,7 @@ public class Relation {
         this.classeVisant = classeVisant;
     }
 
-    //getter et setter
+    //getter
     public String getType() {
         return type;
     }
