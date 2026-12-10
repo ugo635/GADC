@@ -31,13 +31,6 @@ public class GenerationUrl {
         return urls;
     }
 
-//class<?> permet de lire nimporte quel type
-    //urlClassLoader charge des classe depuis leurs url
-    public static Class<?> chargerClasse(Path fichierClass, URLClassLoader loaderUrl) throws Exception {
-        String nomFichier=fichierClass.getFileName().toString();
-        String nomClasse=nomFichier.substring(0, nomFichier.length() -".class".length());
-        return Class.forName(nomClasse, false, loaderUrl);
-    }
 
     public static List<URL> extraireClass(List<Path> fichiersSource) {
         List<URL> urls = new java.util.ArrayList<>();
