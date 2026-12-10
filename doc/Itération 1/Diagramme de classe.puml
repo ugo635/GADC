@@ -1,0 +1,51 @@
+@startuml
+skinparam classAttributeIconSize 0
+skinparam linetype ortho
+
+enum Modifier {
+  PUBLIC
+  PRIVATE
+  PROTECTED
+  STATIC
+  FINAL
+  ABSTRACT
+  DEFAULT
+  SYNCHRONIZED
+  VOLATILE
+  SEALED
+  NON_SEALED
+}
+
+class Classe {
+  - nom : String
+  - fichierSource : String
+  - estVisible : boolean
+}
+
+class Relation {
+  - type : String
+   .. Simple Getter ..
+
+
+}
+
+class Objet {
+  - type : String
+  - nom : String
+  - estVisible : boolean
+}
+
+class Methode {
+  - nom : String
+  - estVisible : boolean
+  - estConstructeur : boolean
+}
+
+Classe "1" --> "0..*" Modifier
+Relation "0..*" --> "2" Classe
+Classe "1" --> "0..*" Objet : - attribut
+Classe "1" --> "0..*" Methode
+Methode "1" --> "0..*" Objet : - paramètre
+Methode "1" --> "0..1" Objet : - retour
+
+@enduml
