@@ -2,6 +2,7 @@ package com.me.gadc.modeles;
 
 import com.me.gadc.observateurs.Observateur;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
@@ -24,6 +25,7 @@ public class Classe implements Sujet {
         else this.methodes = null;
         if (relations != null) this.relations = relations;
         else this.relations = null;
+        this.obs = new ArrayList<>();
     }
 
     //getters et setters
