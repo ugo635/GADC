@@ -5,8 +5,10 @@ import java.util.List;
 public class ImportFichiersClass implements StrategieImport {
 
    @Override
-    public  List<Classe> importation(List<Path> FichiersSource){
-       if ()
+    public  List<Classe> importation(String FichiersSource){
+
+       //lis l'integralité de la classe
+       //
        return null;
    }
 
