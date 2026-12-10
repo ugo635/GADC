@@ -5,7 +5,7 @@ import java.util.Map;
 
 public class Classe {
     private String nom;
-    private String fichieSsource;
+    private String fichierSource;
     private boolean visible;
     private Map<String, Relation> attributs;
     private List<Methode> methodes;
@@ -13,7 +13,7 @@ public class Classe {
 
     public Classe(String nom, String fichiersource, boolean visible, Map<String, Relation> attributs, List<Methode> methodes, List<Relation> relations) {
         this.nom = nom;
-        this.fichiersource = fichiersource;
+        this.fichierSource = fichiersource;
         this.visible = visible;
         if (attributs != null) this.attributs = attributs;
         else this.attributs = null;
@@ -30,7 +30,7 @@ public class Classe {
     }
 
     public String getFichiersource() {
-        return fichiersource;
+        return fichierSource;
     }
 
     public boolean isVisible() {
