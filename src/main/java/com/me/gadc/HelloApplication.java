@@ -1,5 +1,6 @@
 package com.me.gadc;
 
+import com.me.gadc.modeles.Classe;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
@@ -13,7 +14,7 @@ public class HelloApplication extends Application {
     public void start(Stage stage) throws IOException {
         BorderPane root = new BorderPane();
 
-
+        Classe classe = new Classe("machin","../machin", true, null, null, null);
 
         Scene scene = new Scene(root, 1000, 600);
         stage.setTitle("Hello!");
