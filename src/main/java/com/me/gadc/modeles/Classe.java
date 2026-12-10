@@ -3,6 +3,7 @@ package com.me.gadc.modeles;
 import com.me.gadc.observateurs.Observateur;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -10,7 +11,7 @@ public class Classe implements Sujet {
     private String nom;
     private String fichiersource;
     private boolean visible;
-    private Map<String, Relation> attributs;
+    private Map<String, Classe> attributs;
     private List<Methode> methodes;
     private List<Relation> relations;
     private List<Observateur> obs;
@@ -19,12 +20,11 @@ public class Classe implements Sujet {
         this.nom = nom;
         this.fichiersource = fichiersource;
         this.visible = visible;
-        if (attributs != null) this.attributs = attributs;
-        else this.attributs = null;
         if (methodes != null) this.methodes = methodes;
         else this.methodes = null;
         if (relations != null) this.relations = relations;
         else this.relations = null;
+        this.attributs = new HashMap<>();
     }
 
     //getters et setters
@@ -75,10 +75,18 @@ public class Classe implements Sujet {
             methodes.add(s);
             s = "";
         }
-
         return methodes;
+    }
 
-
-
+    public List<String> getStringAtribut(){
+        List<String> attributs = new ArrayList<>();
+        String s = "";
+        for(String st : this.attributs.keySet()) {
+            Classe r = this.attributs.get(s);
+            s += r.getNom();
+            attributs.add(s);
+            s = "";
+        }
+        return attributs;
     }
 }
