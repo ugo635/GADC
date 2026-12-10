@@ -6,6 +6,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.stream.Collectors;
 
 public class Classe implements Sujet {
     private String nom;
@@ -16,7 +17,7 @@ public class Classe implements Sujet {
     private List<Relation> relations;
     private List<Observateur> obs;
 
-    public Classe(String nom, String fichiersource, boolean visible, Map<String, Relation> attributs, List<Methode> methodes, List<Relation> relations) {
+    public Classe(String nom, String fichiersource, boolean visible, Map<String, Classe> attributs, List<Methode> methodes, List<Relation> relations) {
         this.nom = nom;
         this.fichiersource = fichiersource;
         this.visible = visible;
@@ -24,7 +25,8 @@ public class Classe implements Sujet {
         else this.methodes = null;
         if (relations != null) this.relations = relations;
         else this.relations = null;
-        this.attributs = new HashMap<>();
+
+        this.attributs = attributs == null ? new HashMap<>() : new HashMap<>(attributs);
         this.obs = new ArrayList<>();
     }
 
@@ -61,33 +63,23 @@ public class Classe implements Sujet {
 
     public List<String> getStringMethodes() {
         List<String> methodes = new ArrayList<>();
-        String s = "";
         for (Methode m : this.methodes) {
-            s += m.getNom();
-            if (m.parametresvide()) {
-                s += "():";
-            } else {
-                s += "(";
-                for (Classe c : m.getParametres()) {
-                    s += c.getNom() + ": " + "to be continued , ";
-                }
-                s += ")";
+            String parametres = m.getParametres().stream()
+                    .map(Classe::getNom)
+                    .collect(Collectors.joining(", "));
+            String signature = m.getNom() + "(" + parametres + ")";
+            if (!m.isConstructeur()) {
+                signature += " : " + (m.getRetourne() == null ? "void" : m.getRetourne().getNom());
             }
-            methodes.add(s);
-            s = "";
+            methodes.add(signature);
         }
         return methodes;
     }
 
-    public List<String> getStringAtribut(){
-        List<String> attributs = new ArrayList<>();
-        String s = "";
-        for(String st : this.attributs.keySet()) {
-            Classe r = this.attributs.get(s);
-            s += r.getNom();
-            attributs.add(s);
-            s = "";
-        }
-        return attributs;
+    public List<String> getStringAttribut() {
+        return attributs.entrySet().stream()
+                .sorted(Map.Entry.comparingByKey())
+                .map(entree -> entree.getKey() + " : " + entree.getValue().getNom())
+                .collect(Collectors.toList());
     }
 }

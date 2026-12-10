@@ -4,6 +4,7 @@ import com.me.gadc.modeles.Classe;
 import com.me.gadc.modeles.Sujet;
 import javafx.geometry.Insets;
 import javafx.scene.control.Label;
+import javafx.scene.control.Separator;
 import javafx.scene.layout.VBox;
 
 import java.util.List;
@@ -20,6 +21,7 @@ public class VueClasse extends VBox implements Observateur {
 
     @Override
     public void actualiser(Sujet sujet) {
+        this.classe = (Classe) sujet;
         this.getChildren().clear();
         this.setStyle("-fx-border-color: black; -fx-border-width: 1px; -fx-border-style: solid; -fx-border-radius: 3px");
 
@@ -27,17 +29,37 @@ public class VueClasse extends VBox implements Observateur {
         this.setMaxSize(USE_PREF_SIZE, USE_PREF_SIZE);
         this.setPadding(new Insets(5, 5, 5, 5));
 
-        List<String> attributs = /*this.classe.getStringAttributs()*/ List.of("- nom: String", "- constructor: boolean");
-        List<String> methodes = /*this.classe.getStringMethodes()*/ List.of("+ getNom(): String", "+ isConstructor(): boolean");
+        // On affiche le nom de la classe
+        Label nomClasse = new Label(this.classe.getNom());
+        this.getChildren().add(nomClasse);
+
+
+        // On affiche les attributs
+        List<String> attributs = this.classe.getStringAttribut();
+
+        // Separateurs
+        if (!attributs.isEmpty()) this.addSeperator();
 
         for (String nom : attributs) {
             Label label = new Label(nom);
             this.getChildren().add(label);
         }
 
+        // On affiche les methodes
+        List<String> methodes = this.classe.getStringMethodes();
+
+        // Separateurs
+        if (!methodes.isEmpty()) this.addSeperator();
+
         for (String nom : methodes) {
             Label label = new Label(nom);
             this.getChildren().add(label);
         }
+    }
+
+    private void addSeperator() {
+        Separator separateur = new Separator();
+        separateur.setPadding(new Insets(3, 0, 3, 0));
+        this.getChildren().add(separateur);
     }
 }

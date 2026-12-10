@@ -33,4 +33,8 @@ public class Methode {
     public boolean isConstructeur() {
         return constructeur;
     }
+
+    public Classe getRetourne() {
+        return retourne;
+    }
 }
