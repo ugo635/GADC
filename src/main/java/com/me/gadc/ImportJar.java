@@ -19,6 +19,7 @@ public class ImportJar implements StrategieImport {
      */
     public List<Classe> importation(List<File> fichiersSource) {
         List<Classe> classes = new ArrayList<>();
+        if (fichiersSource.isEmpty() || fichiersSource==null) {return classes;}
         //liste des .class extrait dans le jar
         List<File> f=new ArrayList<>();
         ImportFichiersClass importClass =new ImportFichiersClass();
