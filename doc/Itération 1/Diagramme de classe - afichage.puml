@@ -1,0 +1,83 @@
+@startuml
+
+
+enum Modifier {
+  PUBLIC
+  PRIVATE
+  PROTECTED
+  STATIC
+  FINAL
+  ABSTRACT
+  DEFAULT
+  SYNCHRONIZED
+  VOLATILE
+  SEALED
+  NON_SEALED
+}
+
+class Classe  {
+  - nom : String
+  - fichierSource : String
+  - visible : boolean
+  - attributs : HashMap<String,Classe>
+
+  ..Getter..
+  + getnom() : String
+  + GetFichierSource() : String
+  + GetVisible() : boolean
+}
+
+class ListeClasse {
+
+}
+
+class Relation {
+  - type : String
+
+  ..Getter..
+  + getType() : String
+}
+
+
+class Methode {
+  - nom : String
+  - Visible : boolean
+  - Constructeur : boolean
+
+  ..Getter..
+    + getnom() : String
+    + getVisible() : boolean
+    + getConstructeur() : boolean
+}
+
+interface Observateur {
++ actualiser(Sujet) : void
+
+}
+
+interface Sujet {
++ enregistrer (Observateur) : void
++ suprimmer (Observateur) : void
++ notifier () : void
+}
+
+class VueClasse {
++ VueClasse (Classe)
+}
+
+
+Classe "1" --> "0..*" Modifier
+Relation "0..*" --> "1" Classe : - viseur
+Relation "0..*" --> "1" Classe : - vise
+Classe "1" --> "0..*" Methode : - listeMethodes
+Methode "1" --> "0..*" Classe : - parametres
+Methode "1" --> "0..1" Classe : - retour
+Methode "1" --> "0..*" Modifier
+VueClasse "0..*" --> "0..1" Classe : - classe
+ListeClasse "0..1"--> "0..*" Observateur : - observateurs
+ListeClasse "1"--|> "0..*" Classe
+
+Classe ..|> Sujet
+VueClasse ..|> Observateur
+
+@enduml

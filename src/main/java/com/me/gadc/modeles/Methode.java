@@ -1,4 +1,4 @@
-package com.me.gadc;
+package com.me.gadc.modeles;
 
 import java.util.List;
 
@@ -20,27 +20,21 @@ public class Methode {
         return nom;
     }
 
+    public boolean parametresvide() {
+        if (parametres.isEmpty()) return true;
+        else return false;
+    }
+
+    public List<Classe> getParametres() {
+        return this.parametres;
+    }
+
+
     public boolean isConstructeur() {
         return constructeur;
     }
 
-    public List<Classe> getParametres() {
-        return parametres;
-    }
-
     public Classe getRetourne() {
         return retourne;
-    }
-
-    public void setRetourne(Classe retourne) {
-        this.retourne = retourne;
-    }
-
-    public void setConstructeur(boolean constructeur) {
-        this.constructeur = constructeur;
-    }
-
-    public void setParametres(List<Classe> parametres) {
-        this.parametres = parametres;
     }
 }

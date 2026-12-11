@@ -1,4 +1,4 @@
-package com.me.gadc;
+package com.me.gadc.modeles;
 
 public class Relation {
     private String type;
