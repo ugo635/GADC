@@ -1,5 +1,3 @@
-package test;
-
 import com.me.gadc.modeles.Classe;
 import com.me.gadc.modeles.Methode;
 import com.me.gadc.modeles.Relation;

@@ -11,17 +11,13 @@ public class Classe  {
     private boolean visible;
     private Map<String, Classe> attributs;
     private List<Methode> methodes;
-    private List<Relation> relations;
 
-
-    public Classe(String nom, String fichiersource, boolean visible, Map<String, Classe> attributs, List<Methode> methodes, List<Relation> relations) {
+    public Classe(String nom, String fichiersource, boolean visible, Map<String, Classe> attributs, List<Methode> methodes) {
         this.nom = nom;
         this.fichiersource = fichiersource;
         this.visible = visible;
         if (methodes != null) this.methodes = methodes;
         else this.methodes = null;
-        if (relations != null) this.relations = relations;
-        else this.relations = null;
 
         this.attributs = attributs == null ? new HashMap<>() : new HashMap<>(attributs);
     }

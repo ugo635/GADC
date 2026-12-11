@@ -16,8 +16,8 @@ public class HelloApplication extends Application {
     public void start(Stage stage) {
         BorderPane root = new BorderPane();
 
-        Classe chaine = new Classe("String", null, true, Map.of(), List.of(), List.of());
-        Classe entier = new Classe("int", null, true, Map.of(), List.of(), List.of());
+        Classe chaine = new Classe("String", null, true, Map.of(), List.of());
+        Classe entier = new Classe("int", null, true, Map.of(), List.of());
 
         Classe personne = new Classe("Personne", "Personne.java", true,
                 Map.of("nom", chaine, "age", entier),
@@ -26,7 +26,7 @@ public class HelloApplication extends Application {
                         new Methode("getNom", false, List.of(), chaine),
                         new Methode("getAge", false, List.of(), entier),
                         new Methode("setAge", false, List.of(entier), null)
-                ), List.of());
+                ));
 
         VueClasse vc = new VueClasse(personne);
         root.setCenter(vc);
