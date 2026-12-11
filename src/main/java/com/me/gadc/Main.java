@@ -1,20 +1,27 @@
 package com.me.gadc;
 
 import java.io.File;
-import java.net.URL;
 import java.nio.file.Path;
+import java.util.Arrays;
 import java.util.List;
+import java.util.stream.Collectors;
 
 public class Main {
-    public static void main(String[] args){
-        File file = new File("C:/Users/kpapo/MAIN/BUT_S3/CODE_S3/QDEV/TP4/src/cafe/Boisson.class");
-        System.out.println(file.exists());
+    public static void main(String[] args) {
+        List<File> fichiers = args.length == 0
+                ? List.of(Path.of(System.getProperty("user.home"), "Downloads", "station_meteo", "DonneesMeteo.class").toFile())
+                : Arrays.stream(args).map(File::new).toList();
 
-        ImportFichiersClass ifc = new ImportFichiersClass();
-        List<Classe> classes = ifc.importation(List.of(file));
-
-        for (Classe c : classes) {
-            System.out.println(c);
+        for (Classe classe : new ImportFichiersClass().importation(fichiers)) {
+            System.out.println(classe.getNom());
+            classe.getAttributs().forEach((nom, type) -> System.out.println("  " + nom + " : " + type.getNom()));
+            for (Methode methode : classe.getMethodes()) {
+                String parametres = methode.getParametres().stream()
+                        .map(Classe::getNom)
+                        .collect(Collectors.joining(", "));
+                String retour = methode.isConstructeur() ? "" : " : " + methode.getRetourne().getNom();
+                System.out.println("  " + methode.getNom() + "(" + parametres + ")" + retour);
+            }
         }
     }
 }
