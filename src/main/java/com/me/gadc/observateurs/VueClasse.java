@@ -3,10 +3,12 @@ package com.me.gadc.observateurs;
 import com.me.gadc.modeles.Classe;
 import com.me.gadc.modeles.Sujet;
 import javafx.geometry.Insets;
+import javafx.geometry.Pos;
 import javafx.scene.control.Label;
 import javafx.scene.control.Separator;
 import javafx.scene.layout.VBox;
 
+import javax.swing.*;
 import java.util.List;
 
 public class VueClasse extends VBox implements Observateur {
@@ -23,7 +25,7 @@ public class VueClasse extends VBox implements Observateur {
     public void actualiser(Sujet sujet) {
         this.classe = (Classe) sujet;
         this.getChildren().clear();
-        this.setStyle("-fx-border-color: black; -fx-border-width: 1px; -fx-border-style: solid; -fx-border-radius: 3px");
+        this.setStyle("-fx-background-color: #E0E0E0; -fx-border-color: black; -fx-border-width: 1px; -fx-border-style: solid; -fx-border-radius: 3px");
 
         this.setPrefSize(USE_COMPUTED_SIZE, USE_COMPUTED_SIZE);
         this.setMaxSize(USE_PREF_SIZE, USE_PREF_SIZE);
@@ -31,6 +33,8 @@ public class VueClasse extends VBox implements Observateur {
 
         // On affiche le nom de la classe
         Label nomClasse = new Label(this.classe.getNom());
+        nomClasse.setMaxWidth(Double.MAX_VALUE);
+        nomClasse.setAlignment(Pos.CENTER);
         this.getChildren().add(nomClasse);
 
 

@@ -2,10 +2,7 @@ package com.me.gadc.modeles;
 
 import com.me.gadc.observateurs.Observateur;
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 import java.util.stream.Collectors;
 
 public class Classe  {
@@ -46,23 +43,47 @@ public class Classe  {
 
     public List<String> getStringMethodes() {
         List<String> methodes = new ArrayList<>();
-        for (Methode m : this.methodes) {
-            String parametres = m.getParametres().stream()
-                    .map(Classe::getNom)
-                    .collect(Collectors.joining(", "));
-            String signature = m.getNom() + "(" + parametres + ")";
-            if (!m.isConstructeur()) {
-                signature += " : " + (m.getRetourne() == null ? "void" : m.getRetourne().getNom());
+
+        for (Methode methode : this.methodes) {
+            StringBuilder signature = new StringBuilder(methode.getNom());
+            signature.append("(");
+
+            boolean premier = true;
+
+            for (Classe parametre : methode.getParametres()) {
+                if (!premier) signature.append(", ");
+
+                signature.append(parametre.getNom());
+                premier = false;
             }
-            methodes.add(signature);
+
+            signature.append(")");
+
+            if (!methode.isConstructeur()) {
+                signature.append(": ");
+
+                if (methode.getRetourne() == null) {
+                    signature.append("void");
+                } else {
+                    signature.append(methode.getRetourne().getNom());
+                }
+            }
+
+            methodes.add(signature.toString());
         }
+
         return methodes;
     }
 
     public List<String> getStringAttribut() {
-        return attributs.entrySet().stream()
-                .sorted(Map.Entry.comparingByKey())
-                .map(entree -> entree.getKey() + " : " + entree.getValue().getNom())
-                .collect(Collectors.toList());
+        List<String> resultat = new ArrayList<>();
+        List<String> noms = new ArrayList<>(this.attributs.keySet());
+
+        for (String nom : noms) {
+            Classe type = this.attributs.get(nom);
+            resultat.add(nom + " : " + type.getNom());
+        }
+
+        return resultat;
     }
 }
