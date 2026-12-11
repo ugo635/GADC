@@ -7,12 +7,14 @@ import java.util.List;
 
 public class Main {
     public static void main(String[] args){
-        File file = new File("SBO-0.8.1-beta.5+26.2-fabric.jar");
-        System.out.println(file.getAbsolutePath());
-        List<File> fileList = List.of(file);
-        List<URL> u=GenerationClassPath.generePaths(fileList);
-        for (URL url : u) {
-        System.out.println(url.toString());}
-    }
+        File file = new File("C:/Users/kpapo/MAIN/BUT_S3/CODE_S3/QDEV/TP4/src/cafe/Boisson.class");
+        System.out.println(file.exists());
 
+        ImportFichiersClass ifc = new ImportFichiersClass();
+        List<Classe> classes = ifc.importation(List.of(file));
+
+        for (Classe c : classes) {
+            System.out.println(c);
+        }
+    }
 }

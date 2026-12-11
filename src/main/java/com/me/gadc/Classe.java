@@ -7,11 +7,10 @@ public class Classe {
     private String nom;
     private String fichierSource;
     private boolean visible;
-    private Map<String, Relation> attributs;
+    private Map<String, Classe> attributs;
     private List<Methode> methodes;
-    private List<Relation> relations;
 
-    public Classe(String nom, String fichiersource, boolean visible, Map<String, Relation> attributs, List<Methode> methodes, List<Relation> relations) {
+    public Classe(String nom, String fichiersource, boolean visible, Map<String, Classe> attributs, List<Methode> methodes) {
         this.nom = nom;
         this.fichierSource = fichiersource;
         this.visible = visible;
@@ -19,8 +18,6 @@ public class Classe {
         else this.attributs = null;
         if (methodes != null) this.methodes = methodes;
         else this.methodes = null;
-        if (relations != null) this.relations = relations;
-        else this.relations = null;
     }
 
     //getters et setters
@@ -37,7 +34,7 @@ public class Classe {
         return visible;
     }
 
-    public Map<String, Relation> getAttributs() {
+    public Map<String, Classe> getAttributs() {
         return attributs;
     }
 
@@ -45,24 +42,16 @@ public class Classe {
         return methodes;
     }
 
-    public List<Relation> getRelations() {
-        return relations;
-    }
-
     public void setVisible(boolean visible) {
         this.visible = visible;
     }
 
-    public void setAttributs(Map<String, Relation> attributs) {
+    public void setAttributs(Map<String, Classe> attributs) {
         this.attributs = attributs;
     }
 
     public void setMethodes(List<Methode> methodes) {
         this.methodes = methodes;
-    }
-
-    public void setRelations(List<Relation> relations) {
-        this.relations = relations;
     }
 
 }
