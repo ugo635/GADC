@@ -27,6 +27,10 @@ class Classe  {
   + GetVisible() : boolean
 }
 
+class ListeClasse {
+
+}
+
 class Relation {
   - type : String
 
@@ -70,7 +74,8 @@ Methode "1" --> "0..*" Classe : - parametres
 Methode "1" --> "0..1" Classe : - retour
 Methode "1" --> "0..*" Modifier
 VueClasse "0..*" --> "0..1" Classe : - classe
-Classe "0..1"--> "0..*" Observateur : - observateurs
+ListeClasse "0..1"--> "0..*" Observateur : - observateurs
+ListeClasse "1"--|> "0..*" Classe
 
 Classe ..|> Sujet
 VueClasse ..|> Observateur
