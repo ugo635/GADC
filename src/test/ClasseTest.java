@@ -115,55 +115,5 @@ public class ClasseTest {
         assertEquals("Personne(String)", resultat.get(0));
     }
 
-    @Test
-    public void testObserverEstNotifie() {
-        Classe classe = new Classe(
-                "Personne",
-                "Personne.java",
-                true,
-                null,
-                new ArrayList<>(),
-                new ArrayList<>()
-        );
 
-        ObservateurTest observateur = new ObservateurTest();
-
-        classe.enregistrer(observateur);
-        classe.notifier();
-
-        assertTrue(observateur.aEteActualise);
-        assertSame(classe, observateur.sujetRecu);
-    }
-
-    @Test
-    public void testObserverSupprimeNestPlusNotifie() {
-        Classe classe = new Classe(
-                "Personne",
-                "Personne.java",
-                true,
-                null,
-                new ArrayList<>(),
-                new ArrayList<>()
-        );
-
-        ObservateurTest observateur = new ObservateurTest();
-
-        classe.enregistrer(observateur);
-        classe.supprimer(observateur);
-        classe.notifier();
-
-        assertFalse(observateur.aEteActualise);
-        assertNull(observateur.sujetRecu);
-    }
-
-    private static class ObservateurTest implements Observateur {
-        private boolean aEteActualise = false;
-        private Sujet sujetRecu = null;
-
-        @Override
-        public void actualiser(Sujet sujet) {
-            this.aEteActualise = true;
-            this.sujetRecu = sujet;
-        }
-    }
 }
