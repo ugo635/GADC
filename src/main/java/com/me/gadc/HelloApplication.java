@@ -32,7 +32,7 @@ public class HelloApplication extends Application {
         ListeClasse listeClasse = new ListeClasse();
         listeClasse.ajouterClasse(personne);
 
-        VueClasse vc = new VueClasse(personne, listeClasse);
+        VueClasse vc = new VueClasse(listeClasse);
         root.setCenter(vc);
 
         Scene scene = new Scene(root, 1000, 600);

@@ -13,21 +13,19 @@ import javax.swing.*;
 import java.util.List;
 
 public class VueClasse extends VBox implements Observateur {
-    private Classe classe;
 
-    public VueClasse(Classe classe, ListeClasse listeClasse) {
-        this.classe = classe;
+    public VueClasse(ListeClasse listeClasse) {
 
         listeClasse.enregistrer(this);
-        this.afficher();
+        this.afficher(listeClasse);
     }
 
     @Override
     public void actualiser(Sujet sujet) {
-        this.afficher();
+        this.afficher((ListeClasse) sujet);
     }
 
-    private void afficher() {
+    private void afficher(ListeClasse listeClasse) {
         this.getChildren().clear();
         this.setStyle("-fx-background-color: #E0E0E0; -fx-border-color: black; -fx-border-width: 1px; -fx-border-style: solid; -fx-border-radius: 3px");
 
@@ -36,14 +34,14 @@ public class VueClasse extends VBox implements Observateur {
         this.setPadding(new Insets(5, 5, 5, 5));
 
         // On affiche le nom de la classe
-        Label nomClasse = new Label(this.classe.getNom());
+        Label nomClasse = new Label(listeClasse.getFirst().getNom());
         nomClasse.setMaxWidth(Double.MAX_VALUE);
         nomClasse.setAlignment(Pos.CENTER);
         this.getChildren().add(nomClasse);
 
 
         // On affiche les attributs
-        List<String> attributs = this.classe.getStringAttribut();
+        List<String> attributs = listeClasse.getFirst().getStringAttribut();
 
         // Separateurs
         if (!attributs.isEmpty()) this.addSeperator();
@@ -54,7 +52,7 @@ public class VueClasse extends VBox implements Observateur {
         }
 
         // On affiche les methodes
-        List<String> methodes = this.classe.getStringMethodes();
+        List<String> methodes = listeClasse.getFirst().getStringMethodes();
 
         // Separateurs
         if (!methodes.isEmpty()) this.addSeperator();
