@@ -27,45 +27,52 @@ public class VueClasse extends VBox implements Observateur {
 
     private void afficher(ListeClasse listeClasse) {
         this.getChildren().clear();
-        this.setStyle("-fx-background-color: #E0E0E0; -fx-border-color: black; -fx-border-width: 1px; -fx-border-style: solid; -fx-border-radius: 3px");
+        this.setSpacing(10);
 
-        this.setPrefSize(USE_COMPUTED_SIZE, USE_COMPUTED_SIZE);
-        this.setMaxSize(USE_PREF_SIZE, USE_PREF_SIZE);
-        this.setPadding(new Insets(5, 5, 5, 5));
+        for (Classe classe : listeClasse) {
+            VBox rendu = new VBox();
 
-        // On affiche le nom de la classe
-        Label nomClasse = new Label(listeClasse.getFirst().getNom());
-        nomClasse.setMaxWidth(Double.MAX_VALUE);
-        nomClasse.setAlignment(Pos.CENTER);
-        this.getChildren().add(nomClasse);
+            rendu.setStyle("-fx-background-color: #E0E0E0; -fx-border-color: black; -fx-border-width: 1px; -fx-border-style: solid; -fx-border-radius: 3px");
 
+            rendu.setPrefSize(USE_COMPUTED_SIZE, USE_COMPUTED_SIZE);
+            rendu.setMaxSize(USE_PREF_SIZE, USE_PREF_SIZE);
+            rendu.setPadding(new Insets(5, 5, 5, 5));
 
-        // On affiche les attributs
-        List<String> attributs = listeClasse.getFirst().getStringAttribut();
+            // On affiche le nom de la classe
+            Label nomClasse = new Label(classe.getNom());
+            nomClasse.setMaxWidth(Double.MAX_VALUE);
+            nomClasse.setAlignment(Pos.CENTER);
+            rendu.getChildren().add(nomClasse);
 
-        // Separateurs
-        if (!attributs.isEmpty()) this.addSeperator();
+            // On affiche les attributs
+            List<String> attributs = classe.getStringAttribut();
 
-        for (String nom : attributs) {
-            Label label = new Label(nom);
-            this.getChildren().add(label);
-        }
+            // Separateurs
+            if (!attributs.isEmpty()) this.addSeperator(rendu);
 
-        // On affiche les methodes
-        List<String> methodes = listeClasse.getFirst().getStringMethodes();
+            for (String nom : attributs) {
+                Label label = new Label(nom);
+                rendu.getChildren().add(label);
+            }
 
-        // Separateurs
-        if (!methodes.isEmpty()) this.addSeperator();
+            // On affiche les methodes
+            List<String> methodes = classe.getStringMethodes();
 
-        for (String nom : methodes) {
-            Label label = new Label(nom);
-            this.getChildren().add(label);
+            // Separateurs
+            if (!methodes.isEmpty()) this.addSeperator(rendu);
+
+            for (String nom : methodes) {
+                Label label = new Label(nom);
+                rendu.getChildren().add(label);
+            }
+
+            this.getChildren().add(rendu);
         }
     }
 
-    private void addSeperator() {
+    private void addSeperator(VBox rendu) {
         Separator separateur = new Separator();
         separateur.setPadding(new Insets(3, 0, 3, 0));
-        this.getChildren().add(separateur);
+        rendu.getChildren().add(separateur);
     }
 }

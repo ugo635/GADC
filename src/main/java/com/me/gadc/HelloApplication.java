@@ -18,10 +18,15 @@ public class HelloApplication extends Application {
     public void start(Stage stage) {
         BorderPane root = new BorderPane();
 
-        ImportFichiersClass ifc = new ImportFichiersClass();
-        File file = new File("src/main/resources/test_import_class/station_meteo/DonneesMeteo.class");
-        List<Classe> lc = ifc.importation(List.of(file));
+        // Avec un .class
+        //ImportFichiersClass ifc = new ImportFichiersClass();
+        //File file = new File("src/main/resources/test_import_class/station_meteo/DonneesMeteo.class");
+        //List<Classe> lc = ifc.importation(List.of(file));
 
+        // Avec un .jar
+        ImportJar ij = new ImportJar();
+        File file = new File("src/main/resources/test_import_jar/station_meteo.jar");
+        List<Classe> lc = ij.importation(file);
         ListeClasse listeClasse = new ListeClasse();
         lc.forEach(listeClasse::ajouterClasse);
 

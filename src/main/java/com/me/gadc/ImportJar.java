@@ -3,6 +3,7 @@ package com.me.gadc;
 import com.me.gadc.modeles.Classe;
 
 import java.io.File;
+import java.io.IOException;
 import java.net.URL;
 import java.net.URLClassLoader;
 import java.util.ArrayList;
@@ -13,51 +14,50 @@ import java.util.jar.JarFile;
 
 public class ImportJar implements StrategieImport {
 
-    /**
-     * importation des classes de jar(plusieurs possible) dans une liste, renvoie une liste de Classe faite
-     * @param fichiersSource
-     * @return
-     */
+    @Override
     public List<Classe> importation(List<File> fichiersSource) {
         List<Classe> classes = new ArrayList<>();
-        if (fichiersSource.isEmpty() || fichiersSource==null) {return classes;}
-        //liste des .class extrait dans le jar
-        List<File> f=new ArrayList<>();
-        ImportFichiersClass importClass =new ImportFichiersClass();
+        if (fichiersSource == null) return classes;
+
         for (File fichier : fichiersSource) {
-            try {
-                f=extractionClassJar(fichier);
-            }catch (Exception e){
-                System.err.println("erreur extraction.jar");
-                e.printStackTrace();
+            if (fichier == null) continue;
+            try (JarFile jar = new JarFile(fichier);
+                 URLClassLoader loader = new URLClassLoader(new URL[] { fichier.toURI().toURL() })) {
+                for (String entree : nomsEntreesClasses(jar)) {
+                    String nomClasse = entree.substring(0, entree.length() - ".class".length()).replace('/', '.');
+                    try {
+                        Class<?> classeJava = Class.forName(nomClasse, false, loader);
+                        classes.add(ImportFichiersClass.convertirClasse(classeJava, fichier + "!/" + entree));
+                    } catch (ClassNotFoundException | LinkageError e) {
+                        System.err.println("Impossible de charger " + nomClasse + " depuis " + fichier + " : " + e);
+                    }
+                }
+            } catch (IOException e) {
+                System.err.println("Impossible de lire le JAR " + fichier + " : " + e);
             }
-            classes.addAll(importClass.importation(f));
-        }
-
-        return classes;
-    }
-
-
-    /**
-     * prend les .class d'un jar et les retourne dans une liste
-     * @param fichier
-     * @return
-     * @throws Exception
-     */
-    private List<File> extractionClassJar(File fichier) throws Exception {
-        List<File> classes = new ArrayList<>();
-        JarFile jar = new JarFile(fichier);
-        URLClassLoader loader = new URLClassLoader(new URL[]{fichier.toURL()});
-
-        for (JarEntry entree : Collections.list(jar.entries())) {
-            String nom = entree.getName();
-            if (!nom.endsWith(".class") || nom.startsWith("META-INF/") || nom.equals("module-info.class")) {
-                continue;
-            }
-
-            classes.add(new File(nom));
         }
         return classes;
     }
 
+    public List<Classe> importation(File fichierSource) {
+        return importation(Collections.singletonList(fichierSource));
+    }
+
+    /** Liste les chemins des classes à l'intérieur de l'archive. */
+    public List<File> extractionClassJar(File fichier) throws IOException {
+        try (JarFile jar = new JarFile(fichier)) {
+            List<File> entrees = new ArrayList<>();
+            for (String nom : nomsEntreesClasses(jar)) {
+                entrees.add(new File(nom));
+            }
+            return entrees;
+        }
+    }
+
+    private List<String> nomsEntreesClasses(JarFile jar) {
+        return jar.stream()
+                .map(JarEntry::getName)
+                .filter(nom -> nom.endsWith(".class") && !nom.startsWith("META-INF/") && !nom.equals("module-info.class"))
+                .toList();
+    }
 }
