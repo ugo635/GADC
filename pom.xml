@@ -48,6 +48,7 @@
                 <version>3.13.0</version>
                 <configuration>
                     <release>24</release>
+                    <target>24</target>
                 </configuration>
             </plugin>
             <plugin>

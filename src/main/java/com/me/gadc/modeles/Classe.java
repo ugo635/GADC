@@ -5,7 +5,7 @@ import com.me.gadc.observateurs.Observateur;
 import java.util.*;
 import java.util.stream.Collectors;
 
-public class Classe  {
+public class Classe {
     private String nom;
     private String fichiersource;
     private boolean visible;

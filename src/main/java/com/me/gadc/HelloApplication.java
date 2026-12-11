@@ -1,6 +1,7 @@
 package com.me.gadc;
 
 import com.me.gadc.modeles.Classe;
+import com.me.gadc.modeles.ListeClasse;
 import com.me.gadc.modeles.Methode;
 import com.me.gadc.observateurs.VueClasse;
 import javafx.application.Application;
@@ -8,6 +9,7 @@ import javafx.scene.Scene;
 import javafx.scene.layout.BorderPane;
 import javafx.stage.Stage;
 
+import java.io.File;
 import java.util.List;
 import java.util.Map;
 
@@ -16,19 +18,14 @@ public class HelloApplication extends Application {
     public void start(Stage stage) {
         BorderPane root = new BorderPane();
 
-        Classe chaine = new Classe("String", null, true, Map.of(), List.of());
-        Classe entier = new Classe("int", null, true, Map.of(), List.of());
+        ImportFichiersClass ifc = new ImportFichiersClass();
+        File file = new File("src/main/resources/test_import_class/station_meteo/DonneesMeteo.class");
+        List<Classe> lc = ifc.importation(List.of(file));
 
-        Classe personne = new Classe("Personne", "Personne.java", true,
-                Map.of("nom", chaine, "age", entier),
-                List.of(
-                        new Methode("Personne", true, List.of(chaine, entier), null),
-                        new Methode("getNom", false, List.of(), chaine),
-                        new Methode("getAge", false, List.of(), entier),
-                        new Methode("setAge", false, List.of(entier), null)
-                ));
+        ListeClasse listeClasse = new ListeClasse();
+        lc.forEach(listeClasse::ajouterClasse);
 
-        VueClasse vc = new VueClasse(personne);
+        VueClasse vc = new VueClasse(listeClasse);
         root.setCenter(vc);
 
         Scene scene = new Scene(root, 1000, 600);

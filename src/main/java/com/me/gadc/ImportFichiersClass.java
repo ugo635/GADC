@@ -63,8 +63,7 @@ public class ImportFichiersClass implements StrategieImport {
             for (Field f: classeJava.getDeclaredFields()) {
                 String nomAttr = f.getName();
                 Classe classe =new Classe(nom , "", true, Map.of(), List.of());
-                attributs.put(nomAttr ,classe );
-                System.out.println("TEST ATTRIBUTS: " + nomAttr) ;
+                attributs.put(nomAttr, classe );
             }
             //recupération methodes
             for (Method m : classeJava.getMethods()) {
