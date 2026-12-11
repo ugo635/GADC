@@ -1,6 +1,7 @@
 package com.me.gadc;
 
 import com.me.gadc.modeles.Classe;
+import com.me.gadc.modeles.ListeClasse;
 import com.me.gadc.modeles.Methode;
 import com.me.gadc.observateurs.VueClasse;
 import javafx.application.Application;
@@ -28,7 +29,10 @@ public class HelloApplication extends Application {
                         new Methode("setAge", false, List.of(entier), null)
                 ), List.of());
 
-        VueClasse vc = new VueClasse(personne);
+        ListeClasse listeClasse = new ListeClasse();
+        listeClasse.ajouterClasse(personne);
+
+        VueClasse vc = new VueClasse(personne, listeClasse);
         root.setCenter(vc);
 
         Scene scene = new Scene(root, 1000, 600);

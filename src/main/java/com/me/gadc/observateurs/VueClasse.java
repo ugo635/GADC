@@ -1,6 +1,7 @@
 package com.me.gadc.observateurs;
 
 import com.me.gadc.modeles.Classe;
+import com.me.gadc.modeles.ListeClasse;
 import com.me.gadc.modeles.Sujet;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
@@ -14,16 +15,19 @@ import java.util.List;
 public class VueClasse extends VBox implements Observateur {
     private Classe classe;
 
-    public VueClasse(Classe classe) {
+    public VueClasse(Classe classe, ListeClasse listeClasse) {
         this.classe = classe;
 
-        classe.enregistrer(this);
-        this.actualiser(classe);
+        listeClasse.enregistrer(this);
+        this.afficher();
     }
 
     @Override
     public void actualiser(Sujet sujet) {
-        this.classe = (Classe) sujet;
+        this.afficher();
+    }
+
+    private void afficher() {
         this.getChildren().clear();
         this.setStyle("-fx-background-color: #E0E0E0; -fx-border-color: black; -fx-border-width: 1px; -fx-border-style: solid; -fx-border-radius: 3px");
 
