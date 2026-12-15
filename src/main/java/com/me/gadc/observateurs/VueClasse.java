@@ -5,16 +5,20 @@ import com.me.gadc.modeles.ListeClasse;
 import com.me.gadc.modeles.Sujet;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
+import javafx.geometry.VPos;
 import javafx.scene.control.Label;
 import javafx.scene.control.Separator;
+import javafx.scene.layout.FlowPane;
 import javafx.scene.layout.VBox;
 
-import javax.swing.*;
 import java.util.List;
 
-public class VueClasse extends VBox implements Observateur {
+public class VueClasse extends FlowPane implements Observateur {
 
     public VueClasse(ListeClasse listeClasse) {
+        super(16, 16);
+        setPadding(new Insets(16));
+        setRowValignment(VPos.TOP);
 
         listeClasse.enregistrer(this);
         this.afficher(listeClasse);
@@ -27,7 +31,6 @@ public class VueClasse extends VBox implements Observateur {
 
     private void afficher(ListeClasse listeClasse) {
         this.getChildren().clear();
-        this.setSpacing(10);
 
         for (Classe classe : listeClasse) {
             VBox rendu = new VBox();

@@ -2,16 +2,15 @@ package com.me.gadc;
 
 import com.me.gadc.modeles.Classe;
 import com.me.gadc.modeles.ListeClasse;
-import com.me.gadc.modeles.Methode;
 import com.me.gadc.observateurs.VueClasse;
 import javafx.application.Application;
 import javafx.scene.Scene;
+import javafx.scene.control.ScrollPane;
 import javafx.scene.layout.BorderPane;
 import javafx.stage.Stage;
 
 import java.io.File;
 import java.util.List;
-import java.util.Map;
 
 public class HelloApplication extends Application {
     @Override
@@ -30,13 +29,13 @@ public class HelloApplication extends Application {
         ListeClasse listeClasse = new ListeClasse();
         lc.forEach(listeClasse::ajouterClasse);
 
-        VueClasse vc = new VueClasse(listeClasse);
-        root.setCenter(vc);
+        ScrollPane diagramme = new ScrollPane(new VueClasse(listeClasse));
+        diagramme.setFitToWidth(true);
+        root.setCenter(diagramme);
 
-        Scene scene = new Scene(root, 1000, 600);
+        Scene scene = new Scene(root, 1000, 700);
         stage.setTitle("Generation automatique de diagramme de classes");
         stage.setScene(scene);
-        stage.setResizable(false);
         stage.show();
     }
 }
