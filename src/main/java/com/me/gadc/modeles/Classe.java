@@ -1,9 +1,6 @@
 package com.me.gadc.modeles;
 
-import com.me.gadc.observateurs.Observateur;
-
 import java.util.*;
-import java.util.stream.Collectors;
 
 public class Classe {
     private String nom;
@@ -11,6 +8,7 @@ public class Classe {
     private boolean visible;
     private Map<String, Classe> attributs;
     private List<Methode> methodes;
+    private final Set<String> associations = new HashSet<>();
 
     public Classe(String nom, String fichiersource, boolean visible, Map<String, Classe> attributs, List<Methode> methodes) {
         this.nom = nom;
@@ -20,6 +18,9 @@ public class Classe {
         else this.methodes = null;
 
         this.attributs = attributs == null ? new HashMap<>() : new HashMap<>(attributs);
+        for (Classe type : this.attributs.values()) {
+            ajouterAssociation(type.getNom());
+        }
     }
 
     //getters et setters
@@ -36,6 +37,13 @@ public class Classe {
         return visible;
     }
 
+    public void ajouterAssociation(String nomClasse) {
+        associations.add(nomClasse.replace("[]", ""));
+    }
+
+    public Set<String> getAssociations() {
+        return Collections.unmodifiableSet(associations);
+    }
 
     public List<String> getStringMethodes() {
         List<String> methodes = new ArrayList<>();

@@ -55,9 +55,13 @@ public class ImportJar implements StrategieImport {
     }
 
     private List<String> nomsEntreesClasses(JarFile jar) {
-        return jar.stream()
-                .map(JarEntry::getName)
-                .filter(nom -> nom.endsWith(".class") && !nom.startsWith("META-INF/") && !nom.equals("module-info.class"))
-                .toList();
+        List<String> noms = new ArrayList<>();
+        for (JarEntry entree : Collections.list(jar.entries())) {
+            String nom = entree.getName();
+            if (nom.endsWith(".class") && !nom.startsWith("META-INF/") && !nom.equals("module-info.class")) {
+                noms.add(nom);
+            }
+        }
+        return noms;
     }
 }
