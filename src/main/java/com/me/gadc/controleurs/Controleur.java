@@ -7,11 +7,9 @@ import javafx.event.EventHandler;
 
 public abstract class Controleur implements EventHandler<ActionEvent> {
     private Sujet modele;
-    private Observateur vue;
 
-    public Controleur(Sujet modele, Observateur vue) {
+    public Controleur(Sujet modele) {
         this.modele = modele;
-        this.vue = vue;
     }
 
     public abstract void handle(ActionEvent event);
