@@ -35,6 +35,7 @@ public class HelloApplication extends Application {
 
         Scene scene = new Scene(root, 1000, 700);
         stage.setTitle("Generation automatique de diagramme de classes");
+        stage.setResizable(false); // A garder
         stage.setScene(scene);
         stage.show();
     }
