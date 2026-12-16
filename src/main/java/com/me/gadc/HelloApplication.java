@@ -34,6 +34,7 @@ public class HelloApplication extends Application {
         ScrollPane diagramme = new ScrollPane(new VueClasse(listeClasse));
         diagramme.setFitToWidth(true);
         root.setCenter(diagramme);
+
         ControleurPNG controlExportPNG = new ControleurPNG(listeClasse, root);
         btnExport.setOnAction(controlExportPNG);
         root.setTop(btnExport);
@@ -44,7 +45,7 @@ public class HelloApplication extends Application {
 
         Scene scene = new Scene(root, 1000, 700);
         stage.setTitle("Generation automatique de diagramme de classes");
-        stage.setResizable(false); // A garder
+        stage.setResizable(false); // A garder pour moi
         stage.setScene(scene);
         stage.show();
     }
