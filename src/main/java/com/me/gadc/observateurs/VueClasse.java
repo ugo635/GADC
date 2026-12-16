@@ -133,6 +133,7 @@ public class VueClasse extends FlowPane implements Observateur {
             if (type == TypeRelation.IMPLEMENTATION) {
                 trait.getStrokeDashArray().addAll(7.0, 5.0);
             }
+
             if (type != TypeRelation.ASSOCIATION) {
                 triangle.setFill(Color.WHITE);
                 triangle.setStroke(Color.BLACK);
@@ -189,19 +190,23 @@ public class VueClasse extends FlowPane implements Observateur {
         public Boite(Classe classe) {
             this.nomClasse = classe.getNom();
 
+            // Style
             setStyle("-fx-background-color: #E0E0E0; -fx-border-color: black; -fx-border-width: 1px; -fx-border-style: solid; -fx-border-radius: 3px");
             setMaxSize(USE_PREF_SIZE, USE_PREF_SIZE);
             setPadding(new Insets(5));
 
+            // Nom de la classe
             Label nomClasse = new Label(this.nomClasse);
             nomClasse.setMaxWidth(Double.MAX_VALUE);
             nomClasse.setAlignment(Pos.CENTER);
             getChildren().add(nomClasse);
 
+            // On ajoute les attributs/methodes
             ajouterSection(classe.getStringAttribut());
             ajouterSection(classe.getStringMethodes());
         }
 
+        /// On ajoute toute les lignes
         private void ajouterSection(List<String> lignes) {
             if (lignes.isEmpty()) {
                 return;

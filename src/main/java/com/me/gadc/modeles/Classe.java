@@ -54,7 +54,7 @@ public class Classe {
     }
 
     public Set<String> getRelations(TypeRelation type) {
-        return Collections.unmodifiableSet(relations.getOrDefault(type, Set.of()));
+        return relations.getOrDefault(type, Set.of());
     }
 
     public List<String> getStringMethodes() {
