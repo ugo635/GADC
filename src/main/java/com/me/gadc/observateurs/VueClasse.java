@@ -45,22 +45,24 @@ public class VueClasse extends FlowPane implements Observateur {
         this.getChildren().clear();
         fleches.clear();
 
-        Map<String, VBox> boites = new HashMap<>();
+        Map<String, Boite> boites = new HashMap<>();
         Map<String, List<Fleche>> flechesEntrantes = new HashMap<>();
 
+        // TODO: Sort les classes pour avoir les interfaces en haut
+
         for (Classe classe : listeClasse) {
-            VBox rendu = creerBoite(classe);
-            getChildren().add(rendu);
-            boites.put(classe.getNom(), rendu);
+            Boite boite = new Boite(classe);
+            getChildren().add(boite);
+            boites.put(classe.getNom(), boite);
             flechesEntrantes.put(classe.getNom(), new ArrayList<>());
         }
 
         // Regrouper les flèches qui visent la même classe.
         for (Classe classe : listeClasse) {
-            VBox depart = boites.get(classe.getNom());
+            Boite depart = boites.get(classe.getNom());
             for (TypeRelation type : TypeRelation.values()) {
                 for (String nom : classe.getRelations(type)) {
-                    VBox arrivee = boites.get(nom);
+                    Boite arrivee = boites.get(nom);
                     if (arrivee != null && arrivee != depart) {
                         flechesEntrantes.get(nom).add(new Fleche(depart, arrivee, type));
                     }
@@ -81,37 +83,10 @@ public class VueClasse extends FlowPane implements Observateur {
         getChildren().addAll(0, fleches);
     }
 
-    private VBox creerBoite(Classe classe) {
-        VBox rendu = new VBox();
-        rendu.setStyle("-fx-background-color: #E0E0E0; -fx-border-color: black; -fx-border-width: 1px; -fx-border-style: solid; -fx-border-radius: 3px");
-        rendu.setMaxSize(USE_PREF_SIZE, USE_PREF_SIZE);
-        rendu.setPadding(new Insets(5));
-
-        Label nomClasse = new Label(classe.getNom());
-        nomClasse.setMaxWidth(Double.MAX_VALUE);
-        nomClasse.setAlignment(Pos.CENTER);
-        rendu.getChildren().add(nomClasse);
-
-        ajouterSection(rendu, classe.getStringAttribut());
-        ajouterSection(rendu, classe.getStringMethodes());
-        return rendu;
-    }
-
-    private void ajouterSection(VBox rendu, List<String> lignes) {
-        if (lignes.isEmpty()) {
-            return;
-        }
-        Separator separateur = new Separator();
-        separateur.setPadding(new Insets(3, 0, 3, 0));
-        rendu.getChildren().add(separateur);
-        for (String ligne : lignes) {
-            rendu.getChildren().add(new Label(ligne));
-        }
-    }
-
     @Override
     protected void layoutChildren() {
         super.layoutChildren();
+
         // Répartir les traits horizontaux dans l'espace au-dessus de chaque rangée.
         Map<Double, List<Fleche>> parRangee = new TreeMap<>();
         for (Node boite : getManagedChildren()) {
@@ -120,10 +95,12 @@ public class VueClasse extends FlowPane implements Observateur {
                 parRangee.put(haut, new ArrayList<>());
             }
         }
+
         for (Fleche fleche : fleches) {
             double haut = Math.max(fleche.depart.getLayoutY(), fleche.arrivee.getLayoutY());
             parRangee.get(haut).add(fleche);
         }
+
         double hautPrecedent = 0;
         for (double haut : parRangee.keySet()) {
             List<Fleche> rangee = parRangee.get(haut);
@@ -137,14 +114,14 @@ public class VueClasse extends FlowPane implements Observateur {
     }
 
     private static class Fleche extends Group {
-        private final VBox depart;
-        private final VBox arrivee;
+        private final Boite depart;
+        private final Boite arrivee;
         private final Polyline trait = new Polyline();
         private final Polygon triangle = new Polygon();
         private final TypeRelation type;
         private double position;
 
-        public Fleche(VBox depart, VBox arrivee, TypeRelation type) {
+        public Fleche(Boite depart, Boite arrivee, TypeRelation type) {
             this.depart = depart;
             this.arrivee = arrivee;
             this.type = type;
@@ -206,4 +183,42 @@ public class VueClasse extends FlowPane implements Observateur {
         }
     }
 
+    private static class Boite extends VBox {
+        private final String nomClasse;
+
+        public Boite(Classe classe) {
+            this.nomClasse = classe.getNom();
+
+            setStyle("-fx-background-color: #E0E0E0; -fx-border-color: black; -fx-border-width: 1px; -fx-border-style: solid; -fx-border-radius: 3px");
+            setMaxSize(USE_PREF_SIZE, USE_PREF_SIZE);
+            setPadding(new Insets(5));
+
+            Label nomClasse = new Label(this.nomClasse);
+            nomClasse.setMaxWidth(Double.MAX_VALUE);
+            nomClasse.setAlignment(Pos.CENTER);
+            getChildren().add(nomClasse);
+
+            ajouterSection(classe.getStringAttribut());
+            ajouterSection(classe.getStringMethodes());
+        }
+
+        private void ajouterSection(List<String> lignes) {
+            if (lignes.isEmpty()) {
+                return;
+            }
+
+            Separator separateur = new Separator();
+            separateur.setPadding(new Insets(3, 0, 3, 0));
+
+            getChildren().add(separateur);
+
+            for (String ligne : lignes) {
+                getChildren().add(new Label(ligne));
+            }
+        }
+
+        public String getClassName() {
+            return this.nomClasse;
+        }
+    }
 }
