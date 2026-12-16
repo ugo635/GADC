@@ -49,6 +49,7 @@ public class Classe {
         if (!relations.containsKey(type)) {
             relations.put(type, new HashSet<>());
         }
+
         relations.get(type).add(cible);
     }
 

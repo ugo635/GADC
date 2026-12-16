@@ -6,7 +6,6 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class ListeClasse extends ArrayList<Classe> implements Sujet {
-
     private List<Observateur> obs;
     public ListeClasse() {
         this.obs = new ArrayList<>();

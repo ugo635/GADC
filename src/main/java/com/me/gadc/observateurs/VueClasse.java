@@ -25,7 +25,6 @@ import java.util.Map;
 import java.util.TreeMap;
 
 public class VueClasse extends FlowPane implements Observateur {
-
     private final List<Fleche> fleches = new ArrayList<>();
 
     public VueClasse(ListeClasse listeClasse) {
@@ -45,6 +44,7 @@ public class VueClasse extends FlowPane implements Observateur {
     private void afficher(ListeClasse listeClasse) {
         this.getChildren().clear();
         fleches.clear();
+
         Map<String, VBox> boites = new HashMap<>();
         Map<String, List<Fleche>> flechesEntrantes = new HashMap<>();
 
@@ -77,6 +77,7 @@ public class VueClasse extends FlowPane implements Observateur {
                 fleches.add(fleche);
             }
         }
+
         getChildren().addAll(0, fleches);
     }
 

@@ -69,7 +69,7 @@ public class ImportFichiersClass implements StrategieImport {
         }
 
         List<Methode> methodes = new ArrayList<>();
-        for (Method methode : classeJava.getMethods()) {
+        for (Method methode : classeJava.getDeclaredMethods()) {
             List<Classe> parametres = new ArrayList<>();
             for (Class<?> type : methode.getParameterTypes()) {
                 parametres.add(typeDuModele(type));
