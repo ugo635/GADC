@@ -2,6 +2,7 @@ package com.me.gadc;
 
 import com.me.gadc.modeles.Classe;
 import com.me.gadc.modeles.Methode;
+import com.me.gadc.modeles.TypeRelation;
 
 import java.io.File;
 import java.io.IOException;
@@ -78,6 +79,19 @@ public class ImportFichiersClass implements StrategieImport {
         }
 
         Classe classe = new Classe(classeJava.getSimpleName(), source, true, attributs, methodes);
+        Class<?> parent = classeJava.getSuperclass();
+        if (parent != null && parent != Object.class) {
+            classe.ajouterRelation(TypeRelation.HERITAGE, parent.getSimpleName());
+        }
+
+        for (Class<?> contrat : classeJava.getInterfaces()) {
+            if (classeJava.isInterface()) {
+                classe.ajouterRelation(TypeRelation.HERITAGE, contrat.getSimpleName());
+            } else {
+                classe.ajouterRelation(TypeRelation.IMPLEMENTATION, contrat.getSimpleName());
+            }
+        }
+
         for (Field champ : champs) {
             if (Collection.class.isAssignableFrom(champ.getType())) {
                 ajouterAssociationsCollection(classe, champ);
