@@ -30,8 +30,7 @@ public class HelloApplication extends Application {
         ListeClasse listeClasse = new ListeClasse();
         lc.forEach(listeClasse::ajouterClasse);
 
-        File fichier = new File("diagrame.png");
-        ControleurPNG controlExportPNG = new ControleurPNG(listeClasse, root, fichier);
+        ControleurPNG controlExportPNG = new ControleurPNG(listeClasse, root);
         btnExport.setOnAction(controlExportPNG);
         root.setTop(btnExport);
 

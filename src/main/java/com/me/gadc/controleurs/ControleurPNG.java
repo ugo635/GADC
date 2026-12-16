@@ -6,6 +6,7 @@ import javafx.scene.SnapshotParameters;
 import javafx.scene.image.PixelReader;
 import javafx.scene.image.WritableImage;
 import javafx.scene.layout.BorderPane;
+import javafx.stage.FileChooser;
 
 import javax.imageio.ImageIO;
 import java.awt.image.BufferedImage;
@@ -14,16 +15,29 @@ import java.io.IOException;
 
 public class ControleurPNG extends Controleur{
     private final BorderPane borderPane;
-    private final File destination;
 
-    public ControleurPNG(Sujet modele, BorderPane bp, File dest) {
+    public ControleurPNG(Sujet modele, BorderPane bp) {
         super(modele);
         this.borderPane = bp;
-        this.destination = dest;
     }
 
     @Override
     public void handle(ActionEvent event) {
+        //demande ou enregistrer le fichier
+        FileChooser fileChooser = new FileChooser();
+        fileChooser.setInitialFileName("diagramme.png");
+        fileChooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("Image PNG", "*.png"));
+
+        File destination = fileChooser.showSaveDialog(borderPane.getScene().getWindow());
+
+        //cas annulation
+        if (destination == null) return;
+
+        //si pas de .png a la fin l'ajoute auto
+        if (!destination.getName().toLowerCase().endsWith(".png")) {
+            destination = new File(destination.getParentFile(), destination.getName() + ".png");
+        }
+
         PngExport.PNG(borderPane, destination);
     }
 
