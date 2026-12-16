@@ -26,11 +26,6 @@ class ImportJar {
     +List<Classe> : importation(String)
 }
 
-class GenerationUrl{
-    +{static} extraireJar(List<Path>) : URL
-    +{static} extraireFichiersClass(List<Path>) : URL
-    - extraireDossier(Path, List<URL>) : void
-}
 
 
 class Classe {
@@ -59,8 +54,8 @@ Classe "1" --> "0..*" Relation : - attributs
 Methode "1" --> "0..*" Classe : - parametres
 Methode "1" --> "0..1" Classe : - retourne
 Methode "1" --> "0..*" Modifier
-StrategieImport --|> importFichiersClass
-StrategieImport --|> importJar
+StrategieImport --|> ImportFichiersClass
+StrategieImport --|> ImportJar
 
 
 @enduml
