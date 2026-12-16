@@ -20,10 +20,13 @@ public class ListeClasse extends ArrayList<Classe> implements Sujet {
         if (trouverClasseParNom(classe.getNom()) == null) {
             this.add(classe);
         }
+
+        this.notifier();
     }
 
     public void supprimerClasse(Classe classe) {
         this.remove(classe);
+        this.notifier();
     }
 
     public List<Classe> getClasses() {
@@ -36,6 +39,7 @@ public class ListeClasse extends ArrayList<Classe> implements Sujet {
                 return classe;
             }
         }
+
         return null;
     }
 
